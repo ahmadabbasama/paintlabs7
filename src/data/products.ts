@@ -15,31 +15,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793291176962",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793291176962",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793291176962",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793291176962",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793291176962",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793291176962",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -61,31 +77,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793290891718",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793290891718",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793290891718",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793290891718",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793290891718",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793290891718",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -107,31 +139,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793290695161",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793290695161",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793290695161",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793290695161",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793290695161",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793290695161",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -153,31 +201,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793290561963",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793290561963",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793290561963",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793290561963",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793290561963",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793290561963",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -199,31 +263,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793290465137",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793290465137",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793290465137",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793290465137",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793290465137",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793290465137",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -245,31 +325,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793290293286",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793290293286",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793290293286",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793290293286",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793290293286",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793290293286",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -291,31 +387,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793282604811",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793282604811",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793282604811",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793282604811",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793282604811",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793282604811",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -337,31 +449,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793282248594",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793282248594",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793282248594",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793282248594",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793282248594",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793282248594",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -383,31 +511,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793282122750",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793282122750",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793282122750",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793282122750",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793282122750",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793282122750",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -429,31 +573,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793281839768",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793281839768",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793281839768",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793281839768",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793281839768",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793281839768",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -475,31 +635,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793281680117",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
-        "id": "v-sml-1793281680118",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "id": "v-sml-1793281680117",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
-        "id": "v-frm-1793281680118",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "id": "v-med-1793281680117",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793281680117",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793281680117",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
+        "id": "v-frm-1793281680117",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -521,31 +697,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793281545026",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793281545026",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793281545026",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793281545026",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793281545026",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793281545026",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -567,31 +759,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [
       {
-        "id": "v-lrg-1793280286365",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793280286365",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793280286365",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793280286365",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793280286365",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793280286365",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -613,31 +821,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 1,
     "variants": [
       {
-        "id": "v-lrg-1793270716805",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793270716805",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793270716805",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793270716805",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793270716805",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793270716805",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -668,31 +892,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 1,
     "variants": [
       {
-        "id": "v-lrg-1793270513394",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793270513394",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793270513394",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793270513394",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793270513394",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793270513394",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -723,31 +963,47 @@ export const PAINTINGS =
     "dimensions": "12 × 12 in (30 × 30 cm)",
     "surface": "Heavyweight Stretched Canvas",
     "inStockCount": 3,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 1,
     "variants": [
       {
-        "id": "v-lrg-1793270319841",
-        "name": "12 × 12 in Canvas (Large)",
-        "size": "12 × 12 in",
-        "frame": "Deep Stretched Canvas",
-        "priceDelta": 0,
-        "inStock": true
-      },
-      {
         "id": "v-sml-1793270319841",
-        "name": "6 × 6 in Canvas (Small)",
-        "size": "6 × 6 in",
-        "frame": "Compact Gallery Wrap",
+        "name": "Small (4×4 in)",
+        "size": "4×4 in",
+        "frame": "",
         "priceDelta": -100,
         "inStock": true
       },
       {
+        "id": "v-med-1793270319841",
+        "name": "Medium (8×8 in)",
+        "size": "8×8 in",
+        "frame": "",
+        "priceDelta": 0,
+        "inStock": true
+      },
+      {
+        "id": "v-lrg-1793270319841",
+        "name": "Large (12×12 in)",
+        "size": "12×12 in",
+        "frame": "",
+        "priceDelta": 50,
+        "inStock": true
+      },
+      {
+        "id": "v-xlrg-1793270319841",
+        "name": "X Large (24×18 in)",
+        "size": "24×18 in",
+        "frame": "",
+        "priceDelta": 300,
+        "inStock": true
+      },
+      {
         "id": "v-frm-1793270319841",
-        "name": "Photo Frame Edition (9.5 × 13.5 in)",
-        "size": "9.5 × 13.5 in",
-        "frame": "Black Glass Framed Canvas",
+        "name": "Frame (9.5×13.5 in)",
+        "size": "9.5×13.5 in",
+        "frame": "",
         "priceDelta": 300,
         "inStock": true
       }
@@ -778,7 +1034,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -799,7 +1055,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -820,7 +1076,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -841,7 +1097,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -862,7 +1118,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -883,7 +1139,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -904,7 +1160,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -925,7 +1181,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -946,7 +1202,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -967,7 +1223,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -988,7 +1244,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -1009,7 +1265,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],
@@ -1030,7 +1286,7 @@ export const PAINTINGS =
     "dimensions": "A4 (21 × 29.7 cm)",
     "surface": "Printed Poster",
     "inStockCount": 10,
-    "leadTime": "Delivered across GIKI within 2–3 days",
+    "leadTime": "Delivered across GIKI within 4–5 days",
     "rating": 5,
     "reviewCount": 0,
     "variants": [],

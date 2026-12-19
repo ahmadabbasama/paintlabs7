@@ -19,6 +19,7 @@ import {
   copyPaintingsToClipboard,
 } from '../utils/artStorage';
 import { mapSupabaseProductToPainting } from '../utils/supabaseProducts';
+import { normalizePaintingForStorefront } from '../utils/paintingSizes';
 
 interface Toast {
   id: string;
@@ -183,7 +184,8 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   // Merge live Supabase products with static/local catalog (avoid duplicates sharing the same title)
   const paintings = useMemo<Painting[]>(() => {
-    if (supabasePaintings.length === 0) return localPaintings;
+    const normalizedLocal = localPaintings.map(normalizePaintingForStorefront);
+    if (supabasePaintings.length === 0) return normalizedLocal;
 
     const supabaseForYouTitles = new Set(
       supabasePaintings
@@ -192,19 +194,21 @@ export const ShopProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
 
     const existingTitles = new Set(
-      localPaintings.map((p) => p.name.trim().toLowerCase())
+      normalizedLocal.map((p) => p.name.trim().toLowerCase())
     );
 
-    const uniqueSupabase = supabasePaintings.filter((sp) => {
-      const normalized = sp.name.trim().toLowerCase();
-      if (!normalized || existingTitles.has(normalized)) {
-        return false;
-      }
-      existingTitles.add(normalized);
-      return true;
-    });
+    const uniqueSupabase = supabasePaintings
+      .filter((sp) => {
+        const normalized = sp.name.trim().toLowerCase();
+        if (!normalized || existingTitles.has(normalized)) {
+          return false;
+        }
+        existingTitles.add(normalized);
+        return true;
+      })
+      .map(normalizePaintingForStorefront);
 
-    const baseWithForYouFlag = localPaintings.map((p) =>
+    const baseWithForYouFlag = normalizedLocal.map((p) =>
       supabaseForYouTitles.has(p.name.trim().toLowerCase()) && !p.showInForYou
         ? { ...p, showInForYou: true }
         : p

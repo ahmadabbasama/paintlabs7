@@ -1,4 +1,5 @@
-import { Painting, ProductVariant } from '../types';
+import { Painting } from '../types';
+import { buildFivePaintingVariants, DELIVERY_ESTIMATE_TEXT } from './paintingSizes';
 
 const CATEGORY_MAP: Record<string, string> = {
   bike: 'bikes',
@@ -33,33 +34,8 @@ export function normalizeProductCategory(rawCategory?: string | null): string {
   return CATEGORY_MAP[cleaned] || cleaned || 'abstract';
 }
 
-function buildDefaultPaintingVariants(idKey: string): ProductVariant[] {
-  return [
-    {
-      id: `v-lrg-${idKey}`,
-      name: '12 × 12 in Canvas (Large)',
-      size: '12 × 12 in',
-      frame: 'Deep Stretched Canvas',
-      priceDelta: 0,
-      inStock: true,
-    },
-    {
-      id: `v-sml-${idKey}`,
-      name: '6 × 6 in Canvas (Small)',
-      size: '6 × 6 in',
-      frame: 'Compact Gallery Wrap',
-      priceDelta: -100,
-      inStock: true,
-    },
-    {
-      id: `v-frm-${idKey}`,
-      name: 'Photo Frame Edition (9.5 × 13.5 in)',
-      size: '9.5 × 13.5 in',
-      frame: 'Black Glass Framed Canvas',
-      priceDelta: 300,
-      inStock: true,
-    },
-  ];
+function buildDefaultPaintingVariants(basePrice: number, idKey: string) {
+  return buildFivePaintingVariants(basePrice, idKey);
 }
 
 export function mapSupabaseProductToPainting(row: Record<string, any>, index = 0): Painting | null {
@@ -136,10 +112,10 @@ export function mapSupabaseProductToPainting(row: Record<string, any>, index = 0
     leadTime:
       row.lead_time != null && String(row.lead_time).trim() !== ''
         ? String(row.lead_time).trim()
-        : 'Delivered across GIKI within 2–3 days',
+        : DELIVERY_ESTIMATE_TEXT,
     rating: typeof row.rating === 'number' ? row.rating : 5,
     reviewCount: 0,
-    variants: isPoster ? [] : buildDefaultPaintingVariants(rawId),
+    variants: isPoster ? [] : buildDefaultPaintingVariants(basePrice, rawId),
     reviews: [],
     colorFamily: undefined,
     showInForYou: row.show_in_for_you === true,

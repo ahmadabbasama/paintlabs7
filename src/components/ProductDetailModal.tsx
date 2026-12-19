@@ -3,7 +3,8 @@ import { ProductVariant } from '../types';
 import { useShop } from '../context/ShopContext';
 import { hasColorFamilyFeature, getColorOptionsForPainting } from '../utils/colorFamily';
 import { isPosterPainting, getPosterFinishOptions } from '../utils/posters';
-import { X, Check, Heart, Shield, Truck, RotateCcw, Star, Plus, Palette, Award, Ruler, ArrowLeft } from 'lucide-react';
+import { DELIVERY_ESTIMATE_TEXT, getShortSizeLabel } from '../utils/paintingSizes';
+import { X, Check, Heart, Star, Ruler, ArrowLeft, Filter } from 'lucide-react';
 
 export const ProductDetailModal: React.FC = () => {
   const {
@@ -27,7 +28,7 @@ export const ProductDetailModal: React.FC = () => {
   const [selectedColorFamily, setSelectedColorFamily] = useState<string>('Red');
   const [hasAttemptedWithoutSize, setHasAttemptedWithoutSize] = useState(false);
   const [quantity, setQuantity] = useState(1);
-  const [activeTab, setActiveTab] = useState<'details' | 'reviews'>('details');
+  const [starFilter, setStarFilter] = useState<'all' | 5 | 4 | 3 | 2 | 1>('all');
 
   const [newReviewAuthor, setNewReviewAuthor] = useState('');
   const [newReviewRating, setNewReviewRating] = useState(5);
@@ -53,7 +54,7 @@ export const ProductDetailModal: React.FC = () => {
     setSelectedColorFamily(colors[0]?.name || 'Red');
     setQuantity(1);
     setShowReviewForm(false);
-    setActiveTab('details');
+    setStarFilter('all');
     setHasAttemptedWithoutSize(false);
   }, [activePainting]);
 
@@ -78,10 +79,10 @@ export const ProductDetailModal: React.FC = () => {
     ? getPosterFinishOptions(activePainting)
     : activePainting.variants;
 
-  // Find small canvas price (e.g. 6x6 in or lowest variant price)
+  // Find small canvas price (4×4 in or lowest variant price)
   const smallVariant =
     activePainting.variants?.find(
-      (v) => v.name.toLowerCase().includes('small') || v.size.includes('6')
+      (v) => v.name.toLowerCase().includes('small') || v.size.includes('4×4')
     ) ||
     (activePainting.variants && activePainting.variants.length > 0
       ? activePainting.variants.reduce((min, v) => (v.priceDelta < min.priceDelta ? v : min), activePainting.variants[0])
@@ -120,9 +121,32 @@ export const ProductDetailModal: React.FC = () => {
     setIsCheckoutOpen(true);
   };
 
-  const avgRating = reviewsList.length > 0
-    ? (reviewsList.reduce((acc, r) => acc + r.rating, 0) / reviewsList.length).toFixed(1)
-    : null;
+  const avgRatingNum = reviewsList.length > 0
+    ? reviewsList.reduce((acc, r) => acc + r.rating, 0) / reviewsList.length
+    : 0;
+  const avgRating = reviewsList.length > 0 ? avgRatingNum.toFixed(1) : '0.0';
+
+  const starCounts: Record<1 | 2 | 3 | 4 | 5, number> = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  reviewsList.forEach((r) => {
+    const rounded = Math.min(5, Math.max(1, Math.round(r.rating))) as 1 | 2 | 3 | 4 | 5;
+    starCounts[rounded] += 1;
+  });
+
+  const filteredReviews =
+    starFilter === 'all'
+      ? reviewsList
+      : reviewsList.filter((r) => Math.round(r.rating) === starFilter);
+
+  const deliveryText =
+    activePainting.leadTime && !activePainting.leadTime.includes('2–3') && !activePainting.leadTime.includes('2-3')
+      ? activePainting.leadTime
+      : DELIVERY_ESTIMATE_TEXT;
+
+  const scrollToReviews = (openForm = false) => {
+    if (openForm) setShowReviewForm(true);
+    const el = document.getElementById('product-reviews');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   const handleAddReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -191,9 +215,9 @@ export const ProductDetailModal: React.FC = () => {
 
         {/* Scrollable Content: 2-Column Split */}
         <div className="flex-1 w-full max-w-full p-4 sm:p-6 lg:p-8 box-border overflow-x-hidden">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start w-full max-w-full">
-            {/* Left: Gallery Visual Stage */}
-            <div className="md:col-span-6 min-w-0 max-w-full flex flex-col gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-[auto_1fr] gap-6 md:gap-x-8 md:gap-y-6 items-start w-full max-w-full">
+            {/* Left Top: Gallery Visual Stage */}
+            <div className="md:col-span-6 md:col-start-1 md:row-start-1 min-w-0 max-w-full flex flex-col gap-3">
               <div className={`relative ${isPoster ? 'aspect-[3/4]' : 'aspect-[4/3]'} w-full max-w-full rounded-lg overflow-hidden bg-[#F4F2ED] border border-[#EAE6DD] shadow-xs`}>
                 <img
                   src={activePainting.image}
@@ -215,8 +239,8 @@ export const ProductDetailModal: React.FC = () => {
               )}
             </div>
 
-            {/* Right: Contiguous Purchase Module */}
-            <div className="md:col-span-6 min-w-0 max-w-full flex flex-col space-y-6">
+            {/* Right: Contiguous Purchase Module + Clean Artwork Story */}
+            <div className="md:col-span-6 md:col-start-7 md:row-start-1 md:row-span-2 min-w-0 max-w-full flex flex-col space-y-6">
               <div>
                 <h2 className="font-editorial text-2xl sm:text-3xl text-[#191918] font-normal leading-tight">
                   {activePainting.name}
@@ -226,7 +250,7 @@ export const ProductDetailModal: React.FC = () => {
                 </p>
 
                 {/* Price and Rating */}
-                <div className="mt-3 flex items-baseline justify-between border-b border-[#EAE8E3] pb-4">
+                <div className="mt-3 flex items-baseline justify-between gap-2 flex-wrap border-b border-[#EAE8E3] pb-4">
                   <div className="flex items-baseline gap-2">
                     <span className="text-2xl font-semibold text-[#191918] tabular-nums">
                       {formatPrice(currentPrice)}
@@ -235,15 +259,28 @@ export const ProductDetailModal: React.FC = () => {
                       {isPoster
                         ? (selectedVariant ? 'Selected finish' : 'starting at Plain paper')
                         : selectedVariant
-                          ? (selectedVariant.name.includes('Print') ? 'Fine Art Print' : 'Selected Edition')
-                          : 'starting at Small (6×6 in)'}
+                          ? selectedVariant.name
+                          : 'starting at Small (4×4 in)'}
                     </span>
                   </div>
                   <div className="flex items-center gap-1.5 text-xs text-stone-600">
-                    {reviewsList.length > 0 && avgRating ? (
-                      <>
-                        <div className="flex text-amber-600">
-                          {'★'.repeat(Math.round(Number(avgRating)))}
+                    {reviewsList.length > 0 ? (
+                      <button
+                        type="button"
+                        onClick={() => scrollToReviews(false)}
+                        className="flex items-center gap-1.5 hover:opacity-80 transition-opacity cursor-pointer"
+                      >
+                        <div className="flex items-center text-amber-500">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star
+                              key={s}
+                              className={`w-3.5 h-3.5 ${
+                                s <= Math.round(avgRatingNum)
+                                  ? 'fill-amber-400 text-amber-400'
+                                  : 'fill-stone-200 text-stone-200'
+                              }`}
+                            />
+                          ))}
                         </div>
                         <span className="tabular-nums font-medium text-stone-900">
                           {avgRating}
@@ -251,13 +288,11 @@ export const ProductDetailModal: React.FC = () => {
                         <span className="text-stone-400">
                           ({reviewsList.length} {reviewsList.length === 1 ? 'review' : 'reviews'})
                         </span>
-                      </>
+                      </button>
                     ) : (
                       <button
-                        onClick={() => {
-                          setActiveTab('reviews');
-                          setShowReviewForm(true);
-                        }}
+                        type="button"
+                        onClick={() => scrollToReviews(true)}
                         className="text-stone-500 hover:text-black underline text-xs cursor-pointer"
                       >
                         No reviews yet · Write a review
@@ -272,7 +307,6 @@ export const ProductDetailModal: React.FC = () => {
                 <div className="space-y-2.5 p-3.5 bg-[#F6F4EF] rounded-xl border border-[#E7E3D8]">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <Palette className="w-3.5 h-3.5 text-stone-700" />
                       <span className="text-xs font-semibold uppercase tracking-wider text-stone-900">
                         Color Family
                       </span>
@@ -330,12 +364,12 @@ export const ProductDetailModal: React.FC = () => {
                 </div>
               )}
 
-              {/* Format / Framing Selector (paper finish for posters) */}
+              {/* Size Selector (compact Elo-style horizontal pills for paintings; Plain/Glossy cards for posters) */}
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between pb-0.5">
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="text-xs font-semibold uppercase tracking-wider text-stone-800">
-                      {isPoster ? 'Paper Finish' : 'Edition & Museum Framing'}
+                      {isPoster ? 'Paper Finish' : 'Size'}
                     </span>
                     {!selectedVariant ? (
                       <span
@@ -368,49 +402,79 @@ export const ProductDetailModal: React.FC = () => {
                   )}
                 </div>
 
-                <div className="space-y-2">
-                  {variantOptions.map((v) => {
-                    const isSelected = selectedVariant?.id === v.id;
-                    const price = Math.max(50, activePainting.basePrice + v.priceDelta);
-                    return (
-                      <button
-                        key={v.id}
-                        type="button"
-                        onClick={() => {
-                          setSelectedVariant(v);
-                          setHighlightSizePrompt(false);
-                          setHasAttemptedWithoutSize(false);
-                        }}
-                        className={`w-full p-3 rounded-lg border text-left transition-all flex items-center justify-between cursor-pointer ${
-                          isSelected
-                            ? 'border-[#191918] bg-stone-50 shadow-2xs ring-1 ring-[#191918]'
-                            : isSizeHighlighted
-                            ? 'border-red-300 hover:border-stone-400 bg-red-50/20'
-                            : 'border-[#EAE8E3] hover:border-stone-400 bg-white'
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
-                              isSelected
-                                ? 'border-[#191918] bg-[#191918] text-white'
-                                : 'border-stone-300 bg-white'
-                            }`}
-                          >
-                            {isSelected && <Check className="w-2.5 h-2.5 stroke-2" />}
+                {isPoster ? (
+                  <div className="space-y-2">
+                    {variantOptions.map((v) => {
+                      const isSelected = selectedVariant?.id === v.id;
+                      const price = Math.max(50, activePainting.basePrice + v.priceDelta);
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedVariant(v);
+                            setHighlightSizePrompt(false);
+                            setHasAttemptedWithoutSize(false);
+                          }}
+                          className={`w-full p-3 rounded-lg border text-left transition-all flex items-center justify-between cursor-pointer ${
+                            isSelected
+                              ? 'border-[#191918] bg-stone-50 shadow-2xs ring-1 ring-[#191918]'
+                              : isSizeHighlighted
+                              ? 'border-red-300 hover:border-stone-400 bg-red-50/20'
+                              : 'border-[#EAE8E3] hover:border-stone-400 bg-white'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <div
+                              className={`w-4 h-4 rounded-full border flex items-center justify-center shrink-0 ${
+                                isSelected
+                                  ? 'border-[#191918] bg-[#191918] text-white'
+                                  : 'border-stone-300 bg-white'
+                              }`}
+                            >
+                              {isSelected && <Check className="w-2.5 h-2.5 stroke-2" />}
+                            </div>
+                            <div>
+                              <p className="text-xs font-semibold text-[#191918]">{v.name}</p>
+                              <p className="text-[11px] text-stone-500">{v.frame}</p>
+                            </div>
                           </div>
-                          <div>
-                            <p className="text-xs font-semibold text-[#191918]">{v.name}</p>
-                            <p className="text-[11px] text-stone-500">{v.frame}</p>
-                          </div>
-                        </div>
-                        <span className="text-xs font-semibold text-[#191918] tabular-nums">
-                          {formatPrice(price)}
-                        </span>
-                      </button>
-                    );
-                  })}
-                </div>
+                          <span className="text-xs font-semibold text-[#191918] tabular-nums">
+                            {formatPrice(price)}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className="flex flex-wrap gap-2">
+                    {variantOptions.map((v) => {
+                      const isSelected = selectedVariant?.id === v.id;
+                      const shortLabel = getShortSizeLabel(v);
+                      return (
+                        <button
+                          key={v.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedVariant(v);
+                            setHighlightSizePrompt(false);
+                            setHasAttemptedWithoutSize(false);
+                          }}
+                          aria-pressed={isSelected}
+                          className={`min-w-[72px] px-3.5 py-2.5 rounded-md border text-xs font-medium text-center transition-all cursor-pointer whitespace-nowrap ${
+                            isSelected
+                              ? 'border-[#191918] bg-[#191918] text-white ring-1 ring-[#191918] shadow-xs'
+                              : isSizeHighlighted
+                              ? 'border-red-300 bg-red-50/30 text-stone-800 hover:border-stone-500'
+                              : 'border-stone-300 bg-white text-stone-800 hover:border-[#191918]'
+                          }`}
+                        >
+                          {shortLabel}
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
 
               {/* Add to Bag and Buy Action */}
@@ -462,167 +526,272 @@ export const ProductDetailModal: React.FC = () => {
                 </button>
 
                 <p className="text-[11px] text-stone-500 text-center">
-                  {activePainting.leadTime}
+                  {deliveryText}
                 </p>
               </div>
 
-              {/* Tabbed Specifications & Customer Reviews (Canvas & Surface removed) */}
-              <div className="pt-2 border-t border-[#EAE8E3]">
-                <div className="flex items-center gap-1 p-1 bg-stone-100 rounded-lg">
-                  <button
-                    onClick={() => setActiveTab('details')}
-                    className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                      activeTab === 'details'
-                        ? 'bg-white text-stone-900 shadow-xs'
-                        : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                  >
-                    Artwork Story
-                  </button>
-                  <button
-                    onClick={() => setActiveTab('reviews')}
-                    className={`flex-1 py-1.5 text-xs font-medium rounded-md transition-colors ${
-                      activeTab === 'reviews'
-                        ? 'bg-white text-stone-900 shadow-xs'
-                        : 'text-stone-600 hover:text-stone-900'
-                    }`}
-                  >
-                    Customer Reviews {reviewsList.length > 0 ? `(${reviewsList.length})` : ''}
-                  </button>
+              {/* Clean Artwork Story (no tabs, no reviews here) */}
+              <div className="pt-4 border-t border-[#EAE8E3] space-y-3">
+                <h3 className="text-xs font-semibold uppercase tracking-wider text-stone-900">
+                  Artwork Story
+                </h3>
+                <div className="text-xs text-stone-600 space-y-3 leading-relaxed">
+                  <p>{activePainting.description}</p>
+                  <div className="pt-2 grid grid-cols-2 gap-3 text-stone-700 border-t border-[#EAE8E3]/70">
+                    <div>
+                      <span className="font-semibold block text-stone-900">Dimensions:</span>
+                      <span>{selectedVariant && !isPoster ? selectedVariant.size : activePainting.dimensions}</span>
+                    </div>
+                    <div>
+                      <span className="font-semibold block text-stone-900">Authentication:</span>
+                      <span>{isPoster ? 'High-Resolution Studio Print' : 'Hand-Signed by Paint Labs Artist'}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Left Bottom (Desktop) / Below Details (Mobile): Daraz-Style Customer Reviews */}
+            <div
+              id="product-reviews"
+              className="md:col-span-6 md:col-start-1 md:row-start-2 min-w-0 max-w-full bg-white border border-[#EAE8E3] rounded-xl p-4 sm:p-5 space-y-4 shadow-2xs"
+            >
+              {/* Daraz-Style Rating Analytics Header */}
+              <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7">
+                {/* Overall Score */}
+                <div className="shrink-0 space-y-1.5">
+                  <div className="flex items-baseline gap-0.5 leading-none">
+                    <span className="text-3xl sm:text-4xl font-semibold text-[#191918] tabular-nums">
+                      {avgRating}
+                    </span>
+                    <span className="text-base sm:text-lg text-stone-400 font-normal">/5</span>
+                  </div>
+                  <div className="flex items-center gap-0.5">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`w-4 h-4 ${
+                          reviewsList.length > 0 && star <= Math.round(avgRatingNum)
+                            ? 'fill-amber-400 text-amber-400'
+                            : 'fill-stone-200 text-stone-200'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                  <p className="text-xs text-stone-500 tabular-nums">
+                    {reviewsList.length} {reviewsList.length === 1 ? 'Rating' : 'Ratings'}
+                  </p>
                 </div>
 
-                {/* Tab 1: Story */}
-                {activeTab === 'details' && (
-                  <div className="py-4 text-xs text-stone-600 space-y-3 leading-relaxed">
-                    <p>{activePainting.description}</p>
-                    <div className="pt-2 grid grid-cols-2 gap-2 text-stone-700">
-                      <div>
-                        <span className="font-semibold block text-stone-900">Dimensions:</span>
-                        <span>{activePainting.dimensions}</span>
-                      </div>
-                      <div>
-                        <span className="font-semibold block text-stone-900">Authentication:</span>
-                        <span>{isPoster ? 'High-Resolution Studio Print' : 'Hand-Signed by Paint Labs Artist'}</span>
-                      </div>
-                    </div>
-                  </div>
-                )}
-
-                {/* Tab 2: Reviews */}
-                {activeTab === 'reviews' && (
-                  <div className="py-4 space-y-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-stone-900">
-                        {reviewsList.length === 0 ? 'Customer Reviews' : `Customer Reviews (${reviewsList.length})`}
-                      </span>
+                {/* Horizontal Star Breakdown Bars */}
+                <div className="flex-1 min-w-0 space-y-1.5">
+                  {([5, 4, 3, 2, 1] as const).map((starLevel) => {
+                    const count = starCounts[starLevel];
+                    const percent = reviewsList.length > 0 ? (count / reviewsList.length) * 100 : 0;
+                    const isActiveFilter = starFilter === starLevel;
+                    return (
                       <button
-                        onClick={() => setShowReviewForm(!showReviewForm)}
-                        className="text-xs font-medium text-stone-800 hover:text-black flex items-center gap-1 underline"
+                        key={starLevel}
+                        type="button"
+                        onClick={() => setStarFilter(isActiveFilter ? 'all' : starLevel)}
+                        className={`w-full flex items-center gap-2.5 text-left rounded px-1 py-0.5 -mx-1 transition-colors cursor-pointer ${
+                          isActiveFilter ? 'bg-amber-50' : 'hover:bg-stone-50'
+                        }`}
+                        title={`Filter by ${starLevel} star reviews`}
                       >
-                        {showReviewForm ? 'Cancel' : '+ Write a Review'}
-                      </button>
-                    </div>
-
-                    {/* Write a Review Form */}
-                    {showReviewForm && (
-                      <form onSubmit={handleAddReview} className="bg-stone-50 p-4 rounded-lg space-y-3 border border-stone-200">
-                        <p className="text-xs font-semibold text-stone-900">Share Your Experience</p>
-                        <div className="grid grid-cols-1 gap-2">
-                          <input
-                            type="text"
-                            placeholder="Your Name *"
-                            value={newReviewAuthor}
-                            onChange={(e) => setNewReviewAuthor(e.target.value)}
-                            required
-                            className="w-full text-xs p-2 bg-white rounded border border-stone-300 focus:outline-none focus:border-black"
+                        <div className="flex items-center gap-0.5 shrink-0">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star
+                              key={s}
+                              className={`w-3 h-3 ${
+                                s <= starLevel
+                                  ? 'fill-amber-400 text-amber-400'
+                                  : 'fill-stone-200 text-stone-200'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <div className="flex-1 h-2 bg-stone-200/80 rounded-full overflow-hidden">
+                          <div
+                            className="h-full bg-amber-400 rounded-full transition-all duration-300"
+                            style={{ width: `${percent}%` }}
                           />
                         </div>
-
-                        <div className="flex items-center gap-2 text-xs">
-                          <span className="text-stone-600 font-medium">Rating:</span>
-                          <div className="flex gap-1">
-                            {[1, 2, 3, 4, 5].map((star) => (
-                              <button
-                                key={star}
-                                type="button"
-                                onClick={() => setNewReviewRating(star)}
-                                className={`text-base leading-none transition-transform hover:scale-110 ${
-                                  star <= newReviewRating ? 'text-amber-500' : 'text-stone-300'
-                                }`}
-                              >
-                                ★
-                              </button>
-                            ))}
-                          </div>
-                          <span className="text-stone-500 text-[11px]">({newReviewRating} of 5 stars)</span>
-                        </div>
-
-                        <textarea
-                          placeholder="How does this artwork look in your room? Share your thoughts on colors, canvas quality, and finish..."
-                          value={newReviewComment}
-                          onChange={(e) => setNewReviewComment(e.target.value)}
-                          required
-                          rows={2}
-                          className="w-full text-xs p-2 bg-white rounded border border-stone-300 focus:outline-none focus:border-black"
-                        />
-
-                        <div className="flex justify-end gap-2 pt-1">
-                          <button
-                            type="button"
-                            onClick={() => setShowReviewForm(false)}
-                            className="px-3 py-1.5 text-xs text-stone-600 hover:text-black"
-                          >
-                            Cancel
-                          </button>
-                          <button
-                            type="submit"
-                            disabled={isPostingReview}
-                            className="px-4 py-1.5 text-xs font-semibold text-white bg-[#191918] disabled:bg-stone-400 rounded hover:bg-stone-800 transition-colors"
-                          >
-                            {isPostingReview ? 'Posting...' : 'Submit Review'}
-                          </button>
-                        </div>
-                      </form>
-                    )}
-
-                    {reviewsLoading && reviewsList.length === 0 ? (
-                      <p className="text-xs text-stone-500 py-4 text-center">Loading reviews...</p>
-                    ) : reviewsList.length === 0 ? (
-                      <div className="py-6 text-center space-y-2 bg-[#F9F8F5] rounded-lg border border-stone-200/80 p-4">
-                        <p className="text-xs font-medium text-stone-800">No reviews yet</p>
-                        <p className="text-[11px] text-stone-500">
-                          Have you ordered or received this artwork? Be the first to write a review!
-                        </p>
-                        {!showReviewForm && (
-                          <button
-                            onClick={() => setShowReviewForm(true)}
-                            className="mt-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#191918] rounded hover:bg-stone-800 transition-colors cursor-pointer"
-                          >
-                            Write a Review
-                          </button>
-                        )}
-                      </div>
-                    ) : (
-                      <div className="space-y-3 max-h-52 overflow-y-auto pr-1">
-                        {reviewsList.map((rev) => (
-                          <div key={rev.id} className="text-xs border-b border-stone-100 pb-2.5 last:border-none">
-                            <div className="flex items-center justify-between">
-                              <span className="font-semibold text-stone-900">{rev.author}</span>
-                              <span className="text-[11px] text-stone-400">{rev.date}</span>
-                            </div>
-                            <div className="flex items-center gap-2 text-[11px] text-stone-500 my-0.5">
-                              <span className="text-amber-500">{'★'.repeat(rev.rating)}</span>
-                              <span>·</span>
-                              <span>{rev.location}</span>
-                            </div>
-                            <p className="text-stone-700 leading-relaxed mt-1">{rev.comment}</p>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
+                        <span className="w-6 text-right text-xs text-stone-600 tabular-nums shrink-0">
+                          {count}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
+
+              {/* Reviews Controls Bar */}
+              <div className="pt-3 border-t border-[#EAE8E3] flex flex-wrap items-center justify-between gap-2.5">
+                <span className="text-xs font-semibold text-stone-900">
+                  {starFilter === 'all'
+                    ? reviewsList.length === 0
+                      ? 'Customer Reviews'
+                      : `Customer Reviews (${reviewsList.length})`
+                    : `${starFilter} Star Reviews (${filteredReviews.length})`}
+                </span>
+
+                <div className="flex items-center gap-2.5 flex-wrap">
+                  {/* Star Filter Dropdown */}
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-md border border-stone-300 bg-white text-xs text-stone-700 hover:border-stone-400 transition-colors">
+                    <Filter className="w-3.5 h-3.5 text-stone-500 shrink-0" />
+                    <span className="text-stone-500">Filter:</span>
+                    <select
+                      aria-label="Filter reviews by star rating"
+                      value={starFilter === 'all' ? 'all' : String(starFilter)}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        setStarFilter(val === 'all' ? 'all' : (Number(val) as 1 | 2 | 3 | 4 | 5));
+                      }}
+                      className="bg-transparent text-xs font-semibold text-stone-900 focus:outline-none cursor-pointer pr-1"
+                    >
+                      <option value="all">All stars</option>
+                      <option value="5">5 star</option>
+                      <option value="4">4 star</option>
+                      <option value="3">3 star</option>
+                      <option value="2">2 star</option>
+                      <option value="1">1 star</option>
+                    </select>
+                  </div>
+
+                  <button
+                    type="button"
+                    onClick={() => setShowReviewForm(!showReviewForm)}
+                    className="text-xs font-medium text-stone-800 hover:text-black underline cursor-pointer whitespace-nowrap"
+                  >
+                    {showReviewForm ? 'Cancel' : '+ Write a Review'}
+                  </button>
+                </div>
+              </div>
+
+              {/* Write a Review Form */}
+              {showReviewForm && (
+                <form onSubmit={handleAddReview} className="bg-stone-50 p-4 rounded-lg space-y-3 border border-stone-200">
+                  <p className="text-xs font-semibold text-stone-900">Share Your Experience</p>
+                  <div className="grid grid-cols-1 gap-2">
+                    <input
+                      type="text"
+                      placeholder="Your Name *"
+                      value={newReviewAuthor}
+                      onChange={(e) => setNewReviewAuthor(e.target.value)}
+                      required
+                      className="w-full text-xs p-2 bg-white rounded border border-stone-300 focus:outline-none focus:border-black"
+                    />
+                  </div>
+
+                  <div className="flex items-center gap-2 text-xs">
+                    <span className="text-stone-600 font-medium">Rating:</span>
+                    <div className="flex gap-1">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setNewReviewRating(star)}
+                          className={`text-base leading-none transition-transform hover:scale-110 cursor-pointer ${
+                            star <= newReviewRating ? 'text-amber-500' : 'text-stone-300'
+                          }`}
+                        >
+                          ★
+                        </button>
+                      ))}
+                    </div>
+                    <span className="text-stone-500 text-[11px]">({newReviewRating} of 5 stars)</span>
+                  </div>
+
+                  <textarea
+                    placeholder="How does this artwork look in your room? Share your thoughts on colors, canvas quality, and finish..."
+                    value={newReviewComment}
+                    onChange={(e) => setNewReviewComment(e.target.value)}
+                    required
+                    rows={2}
+                    className="w-full text-xs p-2 bg-white rounded border border-stone-300 focus:outline-none focus:border-black"
+                  />
+
+                  <div className="flex justify-end gap-2 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => setShowReviewForm(false)}
+                      className="px-3 py-1.5 text-xs text-stone-600 hover:text-black cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="submit"
+                      disabled={isPostingReview}
+                      className="px-4 py-1.5 text-xs font-semibold text-white bg-[#191918] disabled:bg-stone-400 rounded hover:bg-stone-800 transition-colors cursor-pointer"
+                    >
+                      {isPostingReview ? 'Posting...' : 'Submit Review'}
+                    </button>
+                  </div>
+                </form>
+              )}
+
+              {/* Reviews List */}
+              {reviewsLoading && reviewsList.length === 0 ? (
+                <p className="text-xs text-stone-500 py-4 text-center">Loading reviews...</p>
+              ) : reviewsList.length === 0 ? (
+                <div className="py-6 text-center space-y-2 bg-[#F9F8F5] rounded-lg border border-stone-200/80 p-4">
+                  <p className="text-xs font-medium text-stone-800">No reviews yet</p>
+                  <p className="text-[11px] text-stone-500">
+                    Have you ordered or received this artwork? Be the first to write a review!
+                  </p>
+                  {!showReviewForm && (
+                    <button
+                      type="button"
+                      onClick={() => setShowReviewForm(true)}
+                      className="mt-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#191918] rounded hover:bg-stone-800 transition-colors cursor-pointer"
+                    >
+                      Write a Review
+                    </button>
+                  )}
+                </div>
+              ) : filteredReviews.length === 0 ? (
+                <div className="py-5 text-center space-y-2 bg-[#F9F8F5] rounded-lg border border-stone-200/80 p-4">
+                  <p className="text-xs font-medium text-stone-800">
+                    No {starFilter} star reviews yet
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setStarFilter('all')}
+                    className="text-xs font-semibold text-stone-800 hover:text-black underline cursor-pointer"
+                  >
+                    Show all reviews
+                  </button>
+                </div>
+              ) : (
+                <div className="space-y-3 max-h-72 overflow-y-auto pr-1">
+                  {filteredReviews.map((rev) => (
+                    <div key={rev.id} className="text-xs border-b border-stone-100 pb-3 last:border-none last:pb-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="font-semibold text-stone-900">{rev.author}</span>
+                        <span className="text-[11px] text-stone-400 shrink-0">{rev.date}</span>
+                      </div>
+                      <div className="flex items-center gap-2 text-[11px] text-stone-500 my-0.5">
+                        <div className="flex items-center gap-0.5">
+                          {[1, 2, 3, 4, 5].map((s) => (
+                            <Star
+                              key={s}
+                              className={`w-3 h-3 ${
+                                s <= rev.rating
+                                  ? 'fill-amber-400 text-amber-400'
+                                  : 'fill-stone-200 text-stone-200'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                        <span>·</span>
+                        <span>{rev.location}</span>
+                      </div>
+                      <p className="text-stone-700 leading-relaxed mt-1">{rev.comment}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>

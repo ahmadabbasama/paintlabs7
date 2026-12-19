@@ -17,11 +17,19 @@ import {
 export const CustomPortraitSection: React.FC = () => {
   const { addCustomCommissionToCart, formatPrice, setIsSizeChartOpen } = useShop();
 
-  // 3 Canvas options as requested:
-  // 12 x 12 canvas (Rs. 500), 6 x 6 (Rs. 400), Photo frame (Rs. 800)
-  const [sizeOption, setSizeOption] = useState<'6 × 6 in Canvas' | '12 × 12 in Canvas' | 'Photo Frame'>(
-    '12 × 12 in Canvas'
-  );
+  // 5 Canvas options matching Paint Labs sizing:
+  // Small (4×4 in) Rs. 400, Medium (8×8 in) Rs. 500, Large (12×12 in) Rs. 550,
+  // X Large (24×18 in) Rs. 800, Frame (9.5×13.5 in) Rs. 800
+  const customSizeOptions = [
+    { id: 'Small (4×4 in)', title: 'Small (4×4 in)', price: 400 },
+    { id: 'Medium (8×8 in)', title: 'Medium (8×8 in)', price: 500 },
+    { id: 'Large (12×12 in)', title: 'Large (12×12 in)', price: 550 },
+    { id: 'X Large (24×18 in)', title: 'X Large (24×18 in)', price: 800 },
+    { id: 'Frame (9.5×13.5 in)', title: 'Frame (9.5×13.5 in)', price: 800 },
+  ] as const;
+
+  type CustomSizeId = (typeof customSizeOptions)[number]['id'];
+  const [sizeOption, setSizeOption] = useState<CustomSizeId>('Medium (8×8 in)');
 
   const [description, setDescription] = useState('');
   const [photoPreview, setPhotoPreview] = useState<string | null>(null);
@@ -36,13 +44,8 @@ export const CustomPortraitSection: React.FC = () => {
   const [showTerms, setShowTerms] = useState(false);
   const [termsError, setTermsError] = useState(false);
 
-  const sizePrices: Record<string, number> = {
-    '6 × 6 in Canvas': 400,
-    '12 × 12 in Canvas': 500,
-    'Photo Frame': 800,
-  };
-
-  const estimatedPrice = sizePrices[sizeOption] || 500;
+  const selectedSizeObj = customSizeOptions.find((opt) => opt.id === sizeOption);
+  const estimatedPrice = selectedSizeObj ? selectedSizeObj.price : 500;
 
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const input = e.target;
@@ -132,7 +135,7 @@ export const CustomPortraitSection: React.FC = () => {
           onSubmit={handleSubmitCommission}
           className="bg-[#FBFBFA] rounded-xl p-6 sm:p-8 border border-[#EAE8E3] shadow-xs space-y-7"
         >
-          {/* Section 1: Canvas Dimensions (3 Options) */}
+          {/* Section 1: Canvas Dimensions (5 Options) */}
           <div>
             <div className="flex items-center justify-between mb-2.5">
               <label className="block text-xs font-semibold uppercase tracking-wider text-stone-700">
@@ -147,25 +150,23 @@ export const CustomPortraitSection: React.FC = () => {
                 <span>View Size Chart</span>
               </button>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              {[
-                { id: '12 × 12 in Canvas', title: '12 × 12 in Canvas', price: 500 },
-                { id: '6 × 6 in Canvas', title: '6 × 6 in Canvas', price: 400 },
-                { id: 'Photo Frame', title: 'Photo Frame', price: 800 },
-              ].map((opt) => {
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 text-xs">
+              {customSizeOptions.map((opt) => {
                 const isSelected = sizeOption === opt.id;
                 return (
                   <button
                     key={opt.id}
                     type="button"
-                    onClick={() => setSizeOption(opt.id as any)}
-                    className={`py-3 px-4 rounded-lg border text-left transition-all ${
+                    onClick={() => setSizeOption(opt.id)}
+                    className={`py-3 px-2.5 rounded-lg border text-left transition-all cursor-pointer ${
                       isSelected
                         ? 'border-[#191918] bg-[#191918] text-white shadow-xs ring-1 ring-black'
                         : 'border-stone-200 bg-white text-stone-800 hover:border-stone-400'
                     }`}
                   >
-                    <span className="block font-semibold text-sm">{opt.title}</span>
+                    <span className="block font-semibold text-xs leading-snug">
+                      {opt.title}
+                    </span>
                     <span
                       className={`text-xs tabular-nums mt-0.5 block ${
                         isSelected ? 'text-stone-300' : 'text-stone-600 font-medium'

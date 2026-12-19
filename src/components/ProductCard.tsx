@@ -21,10 +21,10 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
   const isColorEligible = hasColorFamilyFeature(product);
   const wishlisted = isWishlisted(product.id);
 
-  // Find small canvas price (e.g. 6x6 in or lowest variant price)
+  // Find small canvas price (4×4 in or lowest variant price)
   const smallVariant =
     product.variants?.find(
-      (v) => v.name.toLowerCase().includes('small') || v.size.includes('6')
+      (v) => v.name.toLowerCase().includes('small') || v.size.includes('4×4')
     ) ||
     (product.variants && product.variants.length > 0
       ? product.variants.reduce((min, v) => (v.priceDelta < min.priceDelta ? v : min), product.variants[0])
@@ -160,7 +160,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
               {formatPrice(smallCanvasPrice)}
             </span>
             <span className="text-[11px] text-stone-500 font-normal">
-              {isPoster ? '(A4)' : '(6×6 in)'}
+              {isPoster ? '(A4)' : '(4×4 in)'}
             </span>
           </div>
           <span className="text-[11px] text-stone-500 font-medium">
